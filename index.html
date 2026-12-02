@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TelleriumOS Homepage - OS for x86-64 Machines</title>
+
+    <!-- =====================================================================
+         TELLERIUMOS RELEASE CONFIGURATION
+         Edit the variables below to update the visual ISO name, file size,
+         and SHA256 checksum across the entire page and download modal.
+         ===================================================================== -->
+    <script>
+        const TELLERIUM_CONFIG = {
+            ISO_NAME:   "telleriumos-0.0.1-x86_64.iso",
+            ISO_SIZE:   "14.2 MB",
+            ISO_SHA256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        };
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for authentic technical clarity -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#0d3311',
+                            900: '#1b5e20',
+                            800: '#2e7d32',
+                            700: '#388e3c',
+                            600: '#4caf50',
+                            200: '#c8e6c9',
+                            100: '#e8f5e9',
+                            50:  '#f6faf7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f6faf7] text-[#1a241b] font-sans antialiased leading-relaxed selection:bg-forest-200 selection:text-forest-950">
+
+    <!-- Top Utilitarian Navigation Bar (Classic GCC Style) -->
+    <nav class="bg-forest-950 text-forest-100 border-b border-forest-800 text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 font-mono">
+                <span class="text-forest-200 font-semibold">[Tellerium Project]</span>
+                <span class="text-forest-700">|</span>
+                <a href="#overview" class="hover:text-white underline decoration-forest-600 underline-offset-4">Overview</a>
+                <a href="#news" class="hover:text-white underline decoration-forest-600 underline-offset-4">News</a>
+                <a href="#architecture" class="hover:text-white underline decoration-forest-600 underline-offset-4">Architecture</a>
+                <a href="#release-status" class="hover:text-white underline decoration-forest-600 underline-offset-4">Status</a>
+            </div>
+            <div class="font-mono text-xs text-forest-200">
+                Standards: <span class="bg-forest-900 border border-forest-700 px-1.5 py-0.5 rounded-xs">ISO C11 / ISO C99</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Page Container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Header / Banner Block (Classic GCC Bordered Banner Box) -->
+        <header class="bg-white border border-forest-900 rounded-xs mb-6 overflow-hidden">
+            <div class="bg-forest-900 px-5 py-5 sm:px-7 sm:py-6 border-b border-forest-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <!-- Primary Header & Sub-header -->
+                    <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        TelleriumOS Homepage
+                    </h1>
+                    <p class="text-forest-200 font-mono text-sm sm:text-base mt-1">
+                        OS for x86-64 Machines
+                    </p>
+                </div>
+                <!-- Minimalist Terminal Badge / Emblem -->
+                <div class="hidden sm:flex items-center bg-forest-950/80 border border-forest-700 rounded-xs px-3.5 py-2 font-mono text-xs text-forest-100">
+                    <span class="text-forest-600 mr-2">$</span> release: <span class="text-white font-semibold ml-1.5">v0.0.1 &mdash; March 15, 2027</span>
+                </div>
+            </div>
+            <!-- Utilitarian Sub-bar -->
+            <div class="bg-forest-100 px-5 py-2 text-xs text-forest-950 flex flex-wrap items-center justify-between gap-2 border-t border-forest-800/30">
+                <span>Lightweight x86-64 operating system written strictly in ISO C11 &amp; ISO C99 &bull; Limine Bootloader</span>
+                <span class="font-mono text-forest-900">Native FS: ext4 (R/W)</span>
+            </div>
+        </header>
+
+        <!-- Two-Column Asymmetric Layout (Left ~70%, Right ~30%) -->
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+            <!-- LEFT / MAIN CONTENT AREA (~70% width on desktop) -->
+            <main class="w-full lg:w-[70%] space-y-6">
+
+                <!-- Section 1: Overview & Architecture -->
+                <section id="overview" class="bg-white border border-forest-800 rounded-xs p-5 sm:p-6">
+                    <h2 class="text-lg sm:text-xl font-bold text-forest-900 border-b border-forest-800 pb-1.5 mb-4">
+                        About TelleriumOS
+                    </h2>
+                    <div class="space-y-3 text-sm sm:text-base text-gray-800">
+                        <p>
+                            <strong>TelleriumOS</strong> is a clean-room, freestanding operating system engineered specifically for <strong>x86-64</strong> hardware. Written strictly in standard <strong>ISO C11</strong> and <strong>ISO C99</strong>, TelleriumOS focuses on deterministic execution, zero-bloat system architecture, and a simple, highly lightweight user interface.
+                        </p>
+                        <p>
+                            Powered by the modern <strong>Limine bootloader</strong>, TelleriumOS supports seamless booting across both <strong>Legacy BIOS x86-64</strong> and <strong>UEFI x86-64</strong> firmware environments out of the box, mounting a native <strong>ext4</strong> root filesystem with full read and write support.
+                        </p>
+                    </div>
+
+                    <!-- Quick Technical Specs Table (Classic GCC Info Box) -->
+                    <div id="architecture" class="mt-5 overflow-x-auto">
+                        <table class="w-full text-left border-collapse border border-forest-800 text-xs sm:text-sm font-mono">
+                            <thead>
+                                <tr class="bg-forest-100 text-forest-950 border-b border-forest-800">
+                                    <th class="py-2 px-3 font-semibold border-r border-forest-800/40">Component</th>
+                                    <th class="py-2 px-3 font-semibold">Technical Specification</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-forest-800/30">
+                                <tr class="bg-white">
+                                    <td class="py-2 px-3 font-medium text-forest-900 border-r border-forest-800/40">Language Standards</td>
+                                    <td class="py-2 px-3 text-gray-800">Strictly ISO C11 (kernel core) and ISO C99 (drivers &amp; userland)</td>
+                                </tr>
+                                <tr class="bg-forest-50">
+                                    <td class="py-2 px-3 font-medium text-forest-900 border-r border-forest-800/40">Bootloader &amp; Modes</td>
+                                    <td class="py-2 px-3 text-gray-800">Limine Bootloader &mdash; Legacy BIOS x86-64 &amp; UEFI x86-64</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="py-2 px-3 font-medium text-forest-900 border-r border-forest-800/40">Native Filesystem</td>
+                                    <td class="py-2 px-3 text-gray-800">Native ext4 with full read/write support (inodes, extents, block allocation)</td>
+                                </tr>
+                                <tr class="bg-forest-50">
+                                    <td class="py-2 px-3 font-medium text-forest-900 border-r border-forest-800/40">User Interface</td>
+                                    <td class="py-2 px-3 text-gray-800">Simple, highly lightweight framebuffer console &amp; minimal shell</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Section 2: News / Releases (March 15, 2027 presented as today's release) -->
+                <section id="news" class="bg-white border border-forest-800 rounded-xs p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-forest-800 pb-1.5 mb-4">
+                        <h2 class="text-lg sm:text-xl font-bold text-forest-900">
+                            News &amp; Releases
+                        </h2>
+                        <span class="font-mono text-xs text-forest-950 bg-forest-100 px-2 py-0.5 rounded-xs border border-forest-800">Initial Release</span>
+                    </div>
+
+                    <dl class="space-y-4 text-sm sm:text-base">
+                        <div class="border-l-4 border-forest-800 pl-3.5 py-0.5">
+                            <dt class="font-mono text-xs sm:text-sm font-semibold text-forest-800">
+                                March 15, 2027 &mdash; <span class="text-forest-950 font-sans font-bold">TelleriumOS 0.0.1 released</span>
+                            </dt>
+                            <dd class="mt-1.5 text-gray-800 text-sm space-y-2">
+                                <p>
+                                    The initial public release <strong>TelleriumOS v0.0.1</strong> is now available for x86-64 machines. Built from the ground up in compliant <strong>ISO C11</strong> and <strong>ISO C99</strong>, this milestone establishes a fast, minimal, and transparent foundation for x86-64 systems programming.
+                                </p>
+                                <ul class="list-disc list-inside text-xs sm:text-sm font-mono text-gray-700 space-y-1 bg-forest-50 border border-forest-800/30 p-3 rounded-xs">
+                                    <li>Dual-mode Limine boot support for both Legacy BIOS x86-64 and UEFI x86-64</li>
+                                    <li>Native ext4 filesystem driver with full read and write file operations</li>
+                                    <li>Strict ISO C11 / ISO C99 codebase with zero external runtime bloat</li>
+                                    <li>Simple, highly lightweight UI optimized for low memory footprint</li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <!-- Section 3: Release Series Status Table -->
+                <section id="release-status" class="bg-white border border-forest-800 rounded-xs p-5 sm:p-6">
+                    <h2 class="text-lg sm:text-xl font-bold text-forest-900 border-b border-forest-800 pb-1.5 mb-4">
+                        Release Series Status
+                    </h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse border border-forest-800 text-xs sm:text-sm font-mono">
+                            <thead>
+                                <tr class="bg-forest-100 text-forest-950 border-b border-forest-800">
+                                    <th class="py-2 px-3 font-semibold border-r border-forest-800/40">Series</th>
+                                    <th class="py-2 px-3 font-semibold border-r border-forest-800/40">Latest Release</th>
+                                    <th class="py-2 px-3 font-semibold border-r border-forest-800/40">Release Date</th>
+                                    <th class="py-2 px-3 font-semibold">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white">
+                                    <td class="py-2 px-3 font-semibold text-forest-900 border-r border-forest-800/40">TelleriumOS 0.0.x</td>
+                                    <td class="py-2 px-3 text-gray-800 border-r border-forest-800/40">v0.0.1</td>
+                                    <td class="py-2 px-3 text-gray-800 border-r border-forest-800/40">March 15, 2027</td>
+                                    <td class="py-2 px-3">
+                                        <span class="bg-forest-100 text-forest-950 border border-forest-800 px-1.5 py-0.5 rounded-xs text-[11px]">Active / Latest</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- RIGHT SIDEBAR / RIGHT MAIN SIDE (~30% width on desktop) -->
+            <aside class="w-full lg:w-[30%] space-y-5 lg:sticky lg:top-6">
+
+                <!-- Primary GCC-Style Action Box with 2 Stacked Buttons -->
+                <div class="bg-forest-50 border border-forest-900 rounded-xs overflow-hidden">
+                    <!-- Dark Green Header Bar -->
+                    <div class="bg-forest-900 text-white px-4 py-2.5 font-bold text-sm tracking-wide flex items-center justify-between border-b border-forest-950">
+                        <span>Get TelleriumOS</span>
+                        <span class="font-mono text-xs font-normal text-forest-200">v0.0.1</span>
+                    </div>
+
+                    <!-- Box Body -->
+                    <div class="p-4 space-y-3">
+                        <p class="text-xs text-forest-950 leading-normal">
+                            Hybrid bootable ISO image for <strong>Legacy BIOS</strong> and <strong>UEFI x86-64</strong> machines.
+                        </p>
+
+                        <!-- BUTTON 1: [Download TelleriumOS] -->
+                        <button
+                            id="btn-download"
+                            onclick="openDownloadModal()"
+                            class="w-full cursor-pointer bg-forest-800 hover:bg-forest-900 active:bg-forest-950 text-white font-semibold text-sm py-3 px-4 rounded-xs border border-forest-950 transition-colors flex items-center justify-center gap-2"
+                        >
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+                            </svg>
+                            <span>Download TelleriumOS</span>
+                        </button>
+
+                        <!-- BUTTON 2: [Documentation & Source] -->
+                        <button
+                            id="btn-docs"
+                            onclick="toggleQuickDocsPanel()"
+                            class="w-full cursor-pointer bg-white hover:bg-forest-100 active:bg-forest-200 text-forest-900 font-semibold text-sm py-2.5 px-4 rounded-xs border border-forest-800 transition-colors flex items-center justify-center gap-2"
+                        >
+                            <svg class="w-4 h-4 shrink-0 text-forest-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            <span>Documentation &amp; Source</span>
+                        </button>
+
+                        <!-- Inline Expandable Quick Reference & Source Panel (Triggered by Button 2) -->
+                        <div id="quick-docs-drawer" class="hidden pt-2 border-t border-forest-800/40 text-xs space-y-2.5">
+                            <div class="bg-white border border-forest-800 rounded-xs p-2.5 space-y-2">
+                                <div class="font-bold text-forest-900 flex items-center justify-between">
+                                    <span>Source Repository (ISO C11/C99)</span>
+                                    <span class="font-mono text-[10px] bg-forest-100 border border-forest-800/30 px-1.5 py-0.5">v0.0.1</span>
+                                </div>
+                                <div class="font-mono text-[11px] bg-forest-950 text-forest-100 p-2 rounded-xs overflow-x-auto select-all">
+                                    git clone https://git.telleriumos.org/telleriumos.git
+                                </div>
+                                <div class="text-[11px] font-mono text-gray-700 space-y-1 border-t border-forest-100 pt-1.5">
+                                    <div><span class="text-forest-900 font-semibold">Build Flags:</span> -std=c11 -ffreestanding -mno-red-zone</div>
+                                    <div><span class="text-forest-900 font-semibold">Boot Protocol:</span> Limine v8.x (BIOS/UEFI)</div>
+                                </div>
+                                <div class="pt-1 flex flex-col gap-1 text-forest-800 font-medium">
+                                    <a href="#architecture" class="hover:underline">&rarr; View System Architecture Table</a>
+                                    <a href="#release-status" class="hover:underline">&rarr; Release Series Status</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Release Metadata Table (Dynamically Populated from TELLERIUM_CONFIG) -->
+                        <div class="pt-2 border-t border-forest-800/30 text-xs font-mono space-y-1.5 text-forest-950">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">Version:</span>
+                                <span class="font-semibold">v0.0.1</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">Release Date:</span>
+                                <span>March 15, 2027</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">ISO Image:</span>
+                                <span data-bind="iso-name" class="font-semibold text-right break-all">telleriumos-0.0.1-x86_64.iso</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">ISO Size:</span>
+                                <span data-bind="iso-size" class="font-semibold">14.2 MB</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">SHA256:</span>
+                                <span data-bind="iso-sha256-short" class="text-forest-800 truncate max-w-[140px]" title="Full checksum in Download dialog">e3b0c44298fc...</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">Bootloader:</span>
+                                <span>Limine (BIOS/UEFI)</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-forest-900 shrink-0">Filesystem:</span>
+                                <span>Native ext4 (R/W)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- Minimalist GCC-Style Footer -->
+        <footer class="mt-10 pt-4 border-t border-forest-800/40 text-xs text-gray-700 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                TelleriumOS Project &mdash; Lightweight OS for x86-64 Machines (ISO C11 / ISO C99).
+            </div>
+            <div class="font-mono text-forest-900">
+                Released: March 15, 2027
+            </div>
+        </footer>
+    </div>
+
+    <!-- Download Modal (Triggered by [Download TelleriumOS]) -->
+    <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white border border-forest-900 rounded-xs max-w-xl w-full overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-forest-900 text-white px-5 py-3 flex items-center justify-between border-b border-forest-950">
+                <h3 id="modal-title" class="font-bold text-base">Download TelleriumOS v0.0.1 (x86-64)</h3>
+                <button onclick="closeDownloadModal()" class="cursor-pointer text-forest-200 hover:text-white font-mono text-lg leading-none px-2 py-0.5 rounded-xs hover:bg-forest-800" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-5 space-y-4 text-sm">
+                <p class="text-gray-800">
+                    Official <strong>March 15, 2027</strong> release image with Limine bootloader (Legacy BIOS &amp; UEFI x86-64) and native read/write ext4 support.
+                </p>
+
+                <!-- Primary ISO Download Row -->
+                <div class="bg-forest-50 border border-forest-800 rounded-xs p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div data-bind="iso-name" class="font-mono font-bold text-forest-950 text-sm break-all">telleriumos-0.0.1-x86_64.iso</div>
+                        <div class="text-xs text-gray-700 mt-0.5">
+                            Limine Hybrid ISO (Legacy &amp; UEFI x86-64) &bull; <span data-bind="iso-size" class="font-mono font-semibold text-forest-900">14.2 MB</span>
+                        </div>
+                    </div>
+                    <button
+                        onclick="triggerSimulatedDownload()"
+                        class="cursor-pointer bg-forest-800 hover:bg-forest-900 text-white font-semibold text-xs py-2 px-3.5 rounded-xs border border-forest-950 shrink-0 transition-colors"
+                    >
+                        Download ISO &darr;
+                    </button>
+                </div>
+
+                <!-- SHA256 Checksum Box -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-semibold text-forest-900">SHA256 Checksum:</span>
+                        <button onclick="copyText('sha256-hash', this)" class="cursor-pointer text-xs font-mono text-forest-800 hover:text-forest-950 underline">
+                            Copy Hash
+                        </button>
+                    </div>
+                    <div id="sha256-hash" data-bind="iso-sha256" class="font-mono text-xs bg-forest-50 border border-forest-800/40 rounded-xs p-2 break-all text-gray-900 select-all">
+                        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                    </div>
+                </div>
+
+                <!-- Status Feedback Toast inside Modal -->
+                <div id="download-feedback" class="hidden bg-forest-100 border border-forest-800 text-forest-950 text-xs font-mono px-3 py-2 rounded-xs">
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-forest-50 px-5 py-3 border-t border-forest-800/40 flex justify-end">
+                <button onclick="closeDownloadModal()" class="cursor-pointer bg-white hover:bg-forest-100 text-forest-950 font-medium text-xs py-1.5 px-4 rounded-xs border border-forest-800">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        const downloadModal = document.getElementById('download-modal');
+        const quickDocsDrawer = document.getElementById('quick-docs-drawer');
+        const downloadFeedback = document.getElementById('download-feedback');
+
+        // Apply TELLERIUM_CONFIG values across the DOM on page load
+        function applyReleaseConfig() {
+            const { ISO_NAME, ISO_SIZE, ISO_SHA256 } = TELLERIUM_CONFIG;
+
+            document.querySelectorAll('[data-bind="iso-name"]').forEach(el => {
+                el.textContent = ISO_NAME;
+            });
+
+            document.querySelectorAll('[data-bind="iso-size"]').forEach(el => {
+                el.textContent = ISO_SIZE;
+            });
+
+            document.querySelectorAll('[data-bind="iso-sha256"]').forEach(el => {
+                el.textContent = ISO_SHA256;
+            });
+
+            document.querySelectorAll('[data-bind="iso-sha256-short"]').forEach(el => {
+                el.textContent = ISO_SHA256.length > 14 ? ISO_SHA256.slice(0, 12) + '...' : ISO_SHA256;
+                el.title = ISO_SHA256;
+            });
+        }
+
+        // Initialize dynamic release metadata immediately
+        applyReleaseConfig();
+
+        // Open the Download ISO modal
+        function openDownloadModal() {
+            downloadFeedback.classList.add('hidden');
+            downloadModal.classList.remove('hidden');
+            downloadModal.classList.add('flex');
+        }
+
+        // Close the Download ISO modal
+        function closeDownloadModal() {
+            downloadModal.classList.add('hidden');
+            downloadModal.classList.remove('flex');
+        }
+
+        // Close modal when clicking backdrop
+        downloadModal.addEventListener('click', function (e) {
+            if (e.target === downloadModal) {
+                closeDownloadModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !downloadModal.classList.contains('hidden')) {
+                closeDownloadModal();
+            }
+        });
+
+        // Toggle the Documentation & Source drawer on the right sidebar
+        function toggleQuickDocsPanel() {
+            quickDocsDrawer.classList.toggle('hidden');
+        }
+
+        // Simulate ISO download notification using configured ISO_NAME and ISO_SIZE
+        function triggerSimulatedDownload() {
+            downloadFeedback.textContent = `> Initiating transfer for ${TELLERIUM_CONFIG.ISO_NAME} (${TELLERIUM_CONFIG.ISO_SIZE}) from mirror-01.tellerium.org...`;
+            downloadFeedback.classList.remove('hidden');
+        }
+
+        // Reliable clipboard copy helper using document.execCommand('copy')
+        function copyText(elementId, buttonEl) {
+            const textToCopy = document.getElementById(elementId).innerText.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const originalLabel = buttonEl.innerText;
+                buttonEl.innerText = 'Copied!';
+                setTimeout(() => {
+                    buttonEl.innerText = originalLabel;
+                }, 1600);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
