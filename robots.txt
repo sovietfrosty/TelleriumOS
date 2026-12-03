@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tellerium.pages.dev/sitemap.xml
